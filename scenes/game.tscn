@@ -15,7 +15,9 @@
 [node name="Game" type="Node" unique_id=205280607]
 script = ExtResource("1_kvpfn")
 pieces = Array[ExtResource("2_dinhu")]([ExtResource("3_kvuet"), ExtResource("4_trtic"), ExtResource("5_ir15t"), ExtResource("6_ca42v"), ExtResource("7_rysoc"), ExtResource("8_ssvqc"), ExtResource("9_264po"), ExtResource("10_1kice"), ExtResource("11_5newe")])
-game_type = 6
+player_one = 1
+player_two = 1
+cpu_difficulty = 0
 
 [node name="BoardOne" type="Marker2D" parent="." unique_id=1262909597]
 gizmo_extents = 48.0

@@ -10,12 +10,6 @@ signal reserved_changed(piece: Piece)
 signal effect_started(effect: BoardEffect)
 signal effect_ended(effect: BoardEffect)
 
-enum PlayerKind {
-	CPU,
-	PLAYER_ONE,
-	PLAYER_TWO,
-}
-
 const SOFT_DROP_MULTIPLIER := 6.0
 const SOFT_DROP_MIN_INTERVAL := 0.06
 const MIN_FALL_INTERVAL := 0.01
@@ -40,16 +34,6 @@ var _step_timer := 0.0
 var _prev_dir := 0
 
 @onready var _view: BoardView = $BoardView
-
-
-static func make_controller(kind: PlayerKind) -> Controller:
-	match kind:
-		PlayerKind.PLAYER_ONE:
-			return PlayerController.new(PlayerController.PLAYER_ONE)
-		PlayerKind.PLAYER_TWO:
-			return PlayerController.new(PlayerController.PLAYER_TWO)
-		_:
-			return CpuController.new()
 
 
 func _init() -> void:
