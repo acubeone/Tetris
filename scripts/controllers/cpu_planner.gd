@@ -8,6 +8,7 @@ var lines_weight := 0.76
 var height_weight := -0.51
 var holes_weight := -0.36
 var bump_weight := -0.18
+var noise := 0.0 # Score noising
 
 
 func _init(lines: float = 0.76, height: float = -0.51, holes: float = -0.36, bump: float = -0.18) -> void:
@@ -51,12 +52,14 @@ func plan(
 			if result["reached_top"]:
 				score = TOP_OUT_SCORE # Oof
 			else:
+				var cost := absi(x - from_pos.x)
 				score = _evaluate(result["grid"], result["lines"])
+				# Plans that cost more movements perform less
+				score -= (MOVE_TIEBREAK * cost)
+				if noise > 0.0:
+					score += noise * GameRng.events.randf_range(-1.0, 1.0)
 
-			# Plans that cost more movements perform less
-			var cost := absi(x - from_pos.x)
-			var final_score := score - (MOVE_TIEBREAK * cost)
-			plans.append({ "rotation": rot, "column": x, "score": final_score })
+			plans.append({ "rotation": rot, "column": x, "score": score })
 
 	plans.sort_custom(_sort_descending_score)
 	return plans

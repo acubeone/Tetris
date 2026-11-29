@@ -6,7 +6,7 @@ enum ControllerType {
 }
 
 enum Difficulty {
-	Easy = 0,
+	Easy = 25,
 	Medium = 50,
 	Hard = 75,
 	Impossible = 100,
@@ -49,7 +49,4 @@ func _make_controller(type: ControllerType, kind: int = PlayerController.PLAYER_
 		ControllerType.User:
 			return PlayerController.new(kind)
 		_:
-			var cpu := CpuController.new()
-			cpu.planner = CpuPlanner.new() # Use default weights
-			cpu.difficulty = cpu_difficulty / 100.0
-			return cpu
+			return CpuController.new(CpuPlanner.new(), cpu_difficulty / 100.0)
