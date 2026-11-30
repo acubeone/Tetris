@@ -30,3 +30,11 @@ func draw_piece(piece: ActivePiece, grid: Grid) -> void:
 func clear_piece() -> void:
 	_active.clear()
 	_ghost.clear()
+
+
+func set_ghost_visible(v: bool) -> void:
+	_ghost.visible = v
+
+
+func set_stack_visible(v: bool) -> void:
+	_locked.visible = v

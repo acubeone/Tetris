@@ -5,6 +5,7 @@ signal piece_locked
 signal gameover
 
 signal line_cleared(line: PackedInt32Array)
+signal lines_cleared(count: int)
 signal next_changed(piece: Piece)
 signal reserved_changed(piece: Piece)
 signal effect_started(effect: BoardEffect)
@@ -79,15 +80,6 @@ func _physics_process(delta: float) -> void:
 		_view.draw_piece(_active_piece, grid)
 
 
-func is_playing() -> bool:
-	return _active_piece != null
-
-
-func add_effect(effect: BoardEffect) -> void:
-	if is_playing():
-		effects.add(effect)
-
-
 func rotate_piece() -> bool:
 	return is_playing() and _active_piece.try_rotate(grid)
 
@@ -118,6 +110,39 @@ func take_next() -> Piece:
 	return piece
 
 
+func is_playing() -> bool:
+	return _active_piece != null
+
+
+func add_effect(effect: BoardEffect) -> void:
+	if is_playing():
+		effects.add(effect)
+
+
+func remove_bottom_rows(count: int) -> void:
+	for i in count:
+		grid.remove_row(grid.get_height() - 1)
+
+
+func add_garbage(rows: int, block: int) -> void:
+	if not is_playing():
+		return # We can't
+
+	var hole := GameRng.events.randi_range(0, grid.get_width() - 1)
+	for _x in rows:
+		if not grid.add_garbage_row(hole, block):
+			_end_game()
+			return # Grid overflowed, so gameover
+
+	# The stack grew under the falling piece, lift it out for a breathing space
+	for _y in grid.get_height() + 8:
+		if grid.can_place(_active_piece.cells, _active_piece.pos):
+			return
+		_active_piece.pos.y -= 1
+
+	_end_game()
+
+
 func get_active_piece() -> ActivePiece:
 	return _active_piece
 
@@ -132,6 +157,14 @@ func peek_reserved() -> Piece:
 
 func get_spawnpoint() -> Vector2i:
 	return Vector2i(grid.get_width() >> 1, 0) # Always in the middle
+
+
+func set_ghost_visible(v: bool) -> void:
+	_view.set_ghost_visible(v)
+
+
+func set_stack_visible(v: bool) -> void:
+	_view.set_stack_visible(v)
 
 
 func _step_horizontal(delta: float) -> void:
@@ -194,7 +227,9 @@ func _place(piece: Piece) -> void:
 func _lock_piece() -> void:
 	var alive := _active_piece.lock_into(grid)
 	piece_locked.emit()
-	grid.clear_lines()
+	var cleared := grid.clear_lines()
+	if cleared > 0:
+		lines_cleared.emit(cleared)
 	if alive:
 		_place(take_next())
 	else:
