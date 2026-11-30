@@ -79,19 +79,15 @@ func clear_lines() -> int:
 	return cleared
 
 
-## Push everything up one row and fills the bottom row, leaving one hole.
-## Returns false if filled cells were pushed off the top
-func add_garbage_row(hole_x: int, block: int) -> bool:
+## Push everything up one row and fills the bottom row
+func push_row(row: PackedInt32Array) -> bool:
+	assert(row.size() == _width, "Row must be as wide as the grid!")
 	var overflow := false
 	for x in _width:
 		if _cells[x] != EMPTY_CELL:
-			overflow = true
+			overflow = true # The top row had content and was pushed out
 
-	var new_row := PackedInt32Array()
-	new_row.resize(_width)
-	new_row.fill(block)
-	new_row[hole_x] = EMPTY_CELL
-	_cells = _cells.slice(_width) + new_row
+	_cells = _cells.slice(_width) + row
 	changed.emit()
 	return not overflow
 

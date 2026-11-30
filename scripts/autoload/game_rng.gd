@@ -2,8 +2,8 @@ extends Node
 
 var main_seed: int = 0
 
-var pieces := RandomNumberGenerator.new()
-var events := RandomNumberGenerator.new()
+var pieces := RandomNumberGenerator.new() # Only used to generate new pieces
+var events := RandomNumberGenerator.new() # Used for most random events and misc
 
 
 func reset(custom_seed: int = -1) -> int:
