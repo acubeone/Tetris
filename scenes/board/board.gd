@@ -5,31 +5,27 @@ signal piece_locked
 signal gameover
 
 signal line_cleared(line: PackedInt32Array)
+signal lines_cleared(count: int)
 signal next_changed(piece: Piece)
 signal reserved_changed(piece: Piece)
 signal effect_started(effect: BoardEffect)
 signal effect_ended(effect: BoardEffect)
 
-enum PlayerKind {
-	CPU,
-	PLAYER_ONE,
-	PLAYER_TWO,
-}
-
-const SOFT_DROP_MULTIPLIER := 6.0
-const SOFT_DROP_MIN_INTERVAL := 0.06
+const SOFTDROP_MULTIPLIER := 6.0
+const SOFTDROP_MIN_INTERVAL := 0.06
 const MIN_FALL_INTERVAL := 0.01
 
 const AUTOREPEAT_DELAY := 0.15
 const AUTOREPEAT_INTERVAL := 0.05
 
 @export var pieces: Array[Piece]
-@export var base_fall_interval := 0.8 ## Time in seconds
 
+var piece_rng: RandomNumberGenerator ## Set by the game: null just falls back to the global
 var controller: Controller
 
 var grid := Grid.new()
 var effects: EffectRunner
+var stats: ScoreKeeper
 
 var _active_piece: ActivePiece # If this is null, then it's gameover!
 var _next_piece: Piece
@@ -38,18 +34,9 @@ var _reserved_piece: Piece
 var _fall_timer := 0.0
 var _step_timer := 0.0
 var _prev_dir := 0
+var _hold_locked := false
 
 @onready var _view: BoardView = $BoardView
-
-
-static func make_controller(kind: PlayerKind) -> Controller:
-	match kind:
-		PlayerKind.PLAYER_ONE:
-			return PlayerController.new(PlayerController.PLAYER_ONE)
-		PlayerKind.PLAYER_TWO:
-			return PlayerController.new(PlayerController.PLAYER_TWO)
-		_:
-			return CpuController.new()
 
 
 func _init() -> void:
@@ -61,9 +48,6 @@ func _init() -> void:
 func _ready() -> void:
 	assert(controller != null, "Controller is not set in board!")
 	assert(not pieces.is_empty(), "Pieces pool is empty!")
-
-	for piece in pieces:
-		piece.setup()
 
 	grid.changed.connect(_render_locked)
 	grid.line_cleared.connect(_line_cleared)
@@ -89,36 +73,47 @@ func _physics_process(delta: float) -> void:
 	_step_horizontal(delta)
 	if controller.consume_rotate():
 		rotate_piece()
+	if controller.consume_hold():
+		hold_piece()
 	_step_gravity(delta)
 
 	if is_playing(): # Locking can do a gameover
 		_view.draw_piece(_active_piece, grid)
 
 
-func is_playing() -> bool:
-	return _active_piece != null
-
-
-func add_effect(effect: BoardEffect) -> void:
-	if is_playing():
-		effects.add(effect)
-
-
 func rotate_piece() -> bool:
 	return is_playing() and _active_piece.try_rotate(grid)
+
+
+## Swap current active piece with piece reserved. If there is not a reserved
+## piece, reserve current and get force next. If [param force] is true, ignore
+## locking and swap anyways
+func hold_piece(force: bool = false) -> void:
+	if not is_playing() or (_hold_locked && !force):
+		return
+
+	_hold_locked = true
+	var current_pos := _active_piece.pos
+	var next := _reserved_piece if _reserved_piece != null else take_next()
+
+	_reserved_piece = _active_piece.piece
+	reserved_changed.emit(_reserved_piece)
+
+	_active_piece = ActivePiece.new(next, current_pos)
+	_fall_timer = 0.0
 
 
 func reset_piece() -> void:
 	if not is_playing():
 		return
 
-	var spawn := _spawn_pos()
+	var spawn := get_spawnpoint()
 	if grid.can_place(_active_piece.cells, spawn):
 		_active_piece.pos = spawn
 		_fall_timer = 0.0
 
 
-## Stores `current` and returns the next piece. If slot was empty, returns
+## Stores [param current] and returns the next piece. If slot was empty, returns
 ## a new one
 func swap_reserved(current: Piece) -> Piece:
 	var next := _reserved_piece
@@ -134,12 +129,58 @@ func take_next() -> Piece:
 	return piece
 
 
+func is_playing() -> bool:
+	return _active_piece != null
+
+
+func add_effect(effect: BoardEffect) -> void:
+	if is_playing():
+		effects.add(effect)
+
+
+func remove_bottom_rows(count: int) -> void:
+	for i in count:
+		grid.remove_row(grid.get_height() - 1)
+
+
+func push_garbage(rows: Array[PackedInt32Array]) -> void:
+	if not is_playing():
+		return # We can't
+
+	for row in rows:
+		if not grid.push_row(row):
+			_end_game() # Overflow happened, gameover
+			return
+
+	for i in grid.get_height() + 8:
+		if grid.can_place(_active_piece.cells, _active_piece.pos):
+			return
+		_active_piece.pos.y -= 1
+	_end_game()
+
+
+func get_active_piece() -> ActivePiece:
+	return _active_piece
+
+
 func peek_next() -> Piece:
 	return _next_piece
 
 
 func peek_reserved() -> Piece:
 	return _reserved_piece
+
+
+func get_spawnpoint() -> Vector2i:
+	return Vector2i(grid.get_width() >> 1, 0) # Always in the middle
+
+
+func set_ghost_visible(v: bool) -> void:
+	_view.set_ghost_visible(v)
+
+
+func set_stack_visible(v: bool) -> void:
+	_view.set_stack_visible(v)
 
 
 func _step_horizontal(delta: float) -> void:
@@ -159,7 +200,10 @@ func _step_gravity(delta: float) -> void:
 
 	# Keep left-over time
 	_fall_timer = minf(_fall_timer - interval, interval)
-	if not _active_piece.try_move(grid, Vector2i.DOWN):
+	if _active_piece.try_move(grid, Vector2i.DOWN):
+		if controller.is_drop_held():
+			stats.add_soft_drop() # Start scoring soft drop
+	else:
 		_lock_piece()
 
 
@@ -180,20 +224,22 @@ func _step(delta: float, dir: int) -> int:
 	return 0
 
 
-# The fall interval is the accumulated effects, or the soft-drop
+# The fall interval is the accumulated effects, or the hard-drop
 # when drop is held. Also, fall interval is always 100ms
 func _fall_interval() -> float:
+	var base_fall_interval := stats.rules.get_fall_interval(stats.level)
 	var interval := effects.apply_fall_interval(base_fall_interval)
 	if controller.is_drop_held():
-		var soft := maxf(interval / SOFT_DROP_MULTIPLIER, SOFT_DROP_MIN_INTERVAL)
+		var soft := maxf(interval / SOFTDROP_MULTIPLIER, SOFTDROP_MIN_INTERVAL)
 		interval = minf(interval, soft)
 	return maxf(interval, MIN_FALL_INTERVAL)
 
 
 func _place(piece: Piece) -> void:
 	effects.end_piece_bound() # Any new placed piece ends the piece-bounded effects
-	_active_piece = ActivePiece.new(piece, _spawn_pos())
+	_active_piece = ActivePiece.new(piece, get_spawnpoint())
 	_fall_timer = 0.0
+	_hold_locked = false
 
 	if not grid.can_place(_active_piece.cells, _active_piece.pos):
 		_end_game() # Oh no
@@ -202,7 +248,10 @@ func _place(piece: Piece) -> void:
 func _lock_piece() -> void:
 	var alive := _active_piece.lock_into(grid)
 	piece_locked.emit()
-	grid.clear_lines()
+	var cleared := grid.clear_lines()
+	stats.on_lock(cleared)
+	if cleared > 0:
+		lines_cleared.emit(cleared)
 	if alive:
 		_place(take_next())
 	else:
@@ -216,16 +265,13 @@ func _end_game() -> void:
 	gameover.emit()
 
 
-func _spawn_pos() -> Vector2i:
-	return Vector2i(grid.get_width() >> 1, 0) # Always in the middle
-
-
 func _pick_random() -> Piece:
 	var weights := PackedFloat32Array()
 	for piece in pieces:
 		weights.append(piece.weight)
 
-	var index := GameRng.pieces.rand_weighted(weights)
+	var rng := piece_rng if piece_rng != null else GameRng.pieces
+	var index := rng.rand_weighted(weights)
 	return pieces[index]
 
 

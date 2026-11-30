@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ForceSwapEffect" format=3 uid="uid://c2bfsftugqu1a"]
+
+[ext_resource type="Script" uid="uid://nmoj7o4qinoh" path="res://scripts/effects/force_swap_effect.gd" id="1_wix04"]
+
+[resource]
+script = ExtResource("1_wix04")
+weight = 0.6

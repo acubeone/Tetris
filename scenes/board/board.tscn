@@ -6,6 +6,8 @@
 
 [node name="Board" type="Node2D" unique_id=503435097]
 script = ExtResource("1_2s7k2")
+base_fall_interval = null
+pieces = null
 
 [node name="BoardView" type="Node2D" parent="." unique_id=1834161017]
 script = ExtResource("4_q07he")

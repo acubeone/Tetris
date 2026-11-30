@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SpinEffect" format=3 uid="uid://xrw1lynnjcus"]
+
+[ext_resource type="Script" uid="uid://da65kujewduli" path="res://scripts/effects/spin_effect.gd" id="1_8vgs0"]
+
+[resource]
+script = ExtResource("1_8vgs0")
+weight = 0.8
+metadata/_custom_type_script = "uid://da65kujewduli"

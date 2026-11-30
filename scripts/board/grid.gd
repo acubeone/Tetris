@@ -79,6 +79,32 @@ func clear_lines() -> int:
 	return cleared
 
 
+## Push everything up one row and fills the bottom row
+func push_row(row: PackedInt32Array) -> bool:
+	assert(row.size() == _width, "Row must be as wide as the grid!")
+	var overflow := false
+	for x in _width:
+		if _cells[x] != EMPTY_CELL:
+			overflow = true # The top row had content and was pushed out
+
+	_cells = _cells.slice(_width) + row
+	changed.emit()
+	return not overflow
+
+
+## Remove row without counting it as a line clear
+func remove_row(y: int) -> void:
+	_delete_row(y)
+	changed.emit()
+
+
+## Helper for [CpuController]
+func copy() -> Grid:
+	var grid := Grid.new(_width, _height)
+	grid._cells = _cells.duplicate()
+	return grid
+
+
 func get_width() -> int:
 	return _width
 

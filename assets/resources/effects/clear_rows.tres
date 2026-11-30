@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ClearRowsEffect" format=3 uid="uid://0wrrnue4scv0"]
+
+[ext_resource type="Script" uid="uid://c4g7dnruyjsoq" path="res://scripts/effects/clear_rows_effect.gd" id="1_fvmgr"]
+
+[resource]
+script = ExtResource("1_fvmgr")
+weight = 0.4
+metadata/_custom_type_script = "uid://c4g7dnruyjsoq"

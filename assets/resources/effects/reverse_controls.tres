@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ReverseControlsEffect" format=3 uid="uid://451hje7wkn3b"]
+
+[ext_resource type="Script" uid="uid://dtwy50hby24xt" path="res://scripts/effects/reverse_controls_effect.gd" id="1_wgmqf"]
+
+[resource]
+script = ExtResource("1_wgmqf")
+weight = 0.4
+metadata/_custom_type_script = "uid://dtwy50hby24xt"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PieceSet" format=3 uid="uid://xa1q2l3fotwr"]
+
+[ext_resource type="Script" uid="uid://bichd7y6wa3i4" path="res://scripts/piece/piece.gd" id="1_7hi8m"]
+[ext_resource type="Script" uid="uid://c8buvaaa5pd4h" path="res://scripts/piece/piece_set.gd" id="2_16nxw"]
+[ext_resource type="Resource" uid="uid://diuyw2pehiugf" path="res://assets/pieces/banana.tres" id="2_lj86u"]
+[ext_resource type="Resource" uid="uid://dni0ujwlchn34" path="res://assets/pieces/carrot.tres" id="3_raipl"]
+[ext_resource type="Resource" uid="uid://clid8lcanvj2y" path="res://assets/pieces/cherry.tres" id="4_1f6k4"]
+[ext_resource type="Resource" uid="uid://d201eenoruogq" path="res://assets/pieces/cucumber.tres" id="5_cfoqb"]
+[ext_resource type="Resource" uid="uid://cgylnm0p2cv00" path="res://assets/pieces/eggplant.tres" id="6_14qli"]
+[ext_resource type="Resource" uid="uid://b6j3sefnpo1jr" path="res://assets/pieces/mushroom.tres" id="7_erh1u"]
+[ext_resource type="Resource" uid="uid://1okg0jmb5g56" path="res://assets/pieces/pea.tres" id="8_ggm6b"]
+[ext_resource type="Resource" uid="uid://dfkgliod7xk7c" path="res://assets/pieces/pepper.tres" id="9_uwxm5"]
+[ext_resource type="Resource" uid="uid://bhgb2mthi127r" path="res://assets/pieces/tomato.tres" id="10_388mo"]
+
+[resource]
+script = ExtResource("2_16nxw")
+list = Array[ExtResource("1_7hi8m")]([ExtResource("2_lj86u"), ExtResource("3_raipl"), ExtResource("4_1f6k4"), ExtResource("5_cfoqb"), ExtResource("6_14qli"), ExtResource("7_erh1u"), ExtResource("8_ggm6b"), ExtResource("9_uwxm5"), ExtResource("10_388mo")])
