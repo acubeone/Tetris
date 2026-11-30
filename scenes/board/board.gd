@@ -34,6 +34,7 @@ var _reserved_piece: Piece
 var _fall_timer := 0.0
 var _step_timer := 0.0
 var _prev_dir := 0
+var _hold_locked := false
 
 @onready var _view: BoardView = $BoardView
 
@@ -72,6 +73,8 @@ func _physics_process(delta: float) -> void:
 	_step_horizontal(delta)
 	if controller.consume_rotate():
 		rotate_piece()
+	if controller.consume_hold():
+		hold_piece()
 	_step_gravity(delta)
 
 	if is_playing(): # Locking can do a gameover
@@ -80,6 +83,17 @@ func _physics_process(delta: float) -> void:
 
 func rotate_piece() -> bool:
 	return is_playing() and _active_piece.try_rotate(grid)
+
+
+func hold_piece() -> void:
+	if not is_playing() or _hold_locked:
+		return
+
+	_hold_locked = true
+	var new_piece := swap_reserved(_active_piece.piece)
+	var current_pos := _active_piece.pos
+	_active_piece = ActivePiece.new(new_piece, current_pos)
+	_fall_timer = 0.0
 
 
 func reset_piece() -> void:
@@ -92,7 +106,7 @@ func reset_piece() -> void:
 		_fall_timer = 0.0
 
 
-## Stores `current` and returns the next piece. If slot was empty, returns
+## Stores [param current] and returns the next piece. If slot was empty, returns
 ## a new one
 func swap_reserved(current: Piece) -> Piece:
 	var next := _reserved_piece
@@ -214,6 +228,7 @@ func _place(piece: Piece) -> void:
 	effects.end_piece_bound() # Any new placed piece ends the piece-bounded effects
 	_active_piece = ActivePiece.new(piece, get_spawnpoint())
 	_fall_timer = 0.0
+	_hold_locked = false
 
 	if not grid.can_place(_active_piece.cells, _active_piece.pos):
 		_end_game() # Oh no

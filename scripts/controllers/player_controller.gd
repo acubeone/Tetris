@@ -8,6 +8,7 @@ var _move_left: StringName
 var _move_right: StringName
 var _action_drop: StringName
 var _action_rotate: StringName
+var _action_hold: StringName
 
 
 func _init(player: int) -> void:
@@ -18,6 +19,7 @@ func _init(player: int) -> void:
 	_move_right = StringName(player_name + "_move_right")
 	_action_drop = StringName(player_name + "_action_drop")
 	_action_rotate = StringName(player_name + "_action_rotate")
+	_action_hold = StringName(player_name + "_action_hold")
 
 
 func poll(_delta: float, _board: Board) -> void:
@@ -27,3 +29,5 @@ func poll(_delta: float, _board: Board) -> void:
 
 	if Input.is_action_just_pressed(_action_rotate):
 		_rotate_queued = true
+	if Input.is_action_just_pressed(_action_hold):
+		_hold_queued = true

@@ -12,7 +12,7 @@ const _MAX_REPICKS := 2 ## How many repicks before giving up
 const _MAX_PLANNER_NOISE := 0.0
 
 const _HARD_DROP_CHANCE := 0.4
-const _FUMBLE_CHANCE := 0.25
+const _FUMBLE_CHANCE := 0.15
 
 var _planner: CpuPlanner = null
 var _difficulty: float = 1.0:
