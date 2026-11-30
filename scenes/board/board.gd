@@ -19,7 +19,6 @@ const AUTOREPEAT_DELAY := 0.15
 const AUTOREPEAT_INTERVAL := 0.05
 
 @export var pieces: Array[Piece]
-@export var rules: ProgressionRules
 
 var piece_rng: RandomNumberGenerator ## Set by the game: null just falls back to the global
 var controller: Controller
@@ -52,8 +51,6 @@ func _ready() -> void:
 
 	grid.changed.connect(_render_locked)
 	grid.line_cleared.connect(_line_cleared)
-
-	stats = ScoreKeeper.new(rules if rules != null else ProgressionRules.new())
 
 	_next_piece = _pick_random()
 	_place(take_next())
@@ -88,14 +85,21 @@ func rotate_piece() -> bool:
 	return is_playing() and _active_piece.try_rotate(grid)
 
 
-func hold_piece() -> void:
-	if not is_playing() or _hold_locked:
+## Swap current active piece with piece reserved. If there is not a reserved
+## piece, reserve current and get force next. If [param force] is true, ignore
+## locking and swap anyways
+func hold_piece(force: bool = false) -> void:
+	if not is_playing() or (_hold_locked && !force):
 		return
 
 	_hold_locked = true
-	var new_piece := swap_reserved(_active_piece.piece)
 	var current_pos := _active_piece.pos
-	_active_piece = ActivePiece.new(new_piece, current_pos)
+	var next := _reserved_piece if _reserved_piece != null else take_next()
+
+	_reserved_piece = _active_piece.piece
+	reserved_changed.emit(_reserved_piece)
+
+	_active_piece = ActivePiece.new(next, current_pos)
 	_fall_timer = 0.0
 
 

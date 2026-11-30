@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ReturnPieceEffect" format=3 uid="uid://c1n10ugepelex"]
+
+[ext_resource type="Script" uid="uid://c2hopa0hlg53l" path="res://scripts/effects/return_piece_effect.gd" id="1_7pm8d"]
+
+[resource]
+script = ExtResource("1_7pm8d")
+weight = 0.1

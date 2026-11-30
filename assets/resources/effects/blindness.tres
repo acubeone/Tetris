@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BlindnessEffect" format=3 uid="uid://dijvoyr31jtsh"]
+
+[ext_resource type="Script" uid="uid://bqii664apo74w" path="res://scripts/effects/blindness_effect.gd" id="1_464eq"]
+
+[resource]
+script = ExtResource("1_464eq")
+weight = 0.2
+metadata/_custom_type_script = "uid://bqii664apo74w"

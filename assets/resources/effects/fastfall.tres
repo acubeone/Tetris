@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="FastFallEffect" format=3 uid="uid://du5gis1b387q5"]
+
+[ext_resource type="Script" uid="uid://dk7lckc40rkdf" path="res://scripts/effects/fastfall_effect.gd" id="1_fk4jy"]
+
+[resource]
+script = ExtResource("1_fk4jy")
+weight = 0.6

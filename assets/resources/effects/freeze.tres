@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="FreezeEffect" format=3 uid="uid://crwm64qyib2j0"]
+
+[ext_resource type="Script" uid="uid://darwf7qxmexan" path="res://scripts/effects/freeze_effect.gd" id="1_sqsx6"]
+
+[resource]
+script = ExtResource("1_sqsx6")
+weight = 0.2

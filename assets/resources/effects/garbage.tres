@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GarbageEffect" format=3 uid="uid://bd7a3ml2qblxh"]
+
+[ext_resource type="Script" uid="uid://da2nexpgkbfvs" path="res://scripts/effects/garbage_effect.gd" id="1_bcfxc"]
+
+[resource]
+script = ExtResource("1_bcfxc")
+weight = 0.5
+metadata/_custom_type_script = "uid://da2nexpgkbfvs"

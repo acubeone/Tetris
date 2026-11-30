@@ -7,6 +7,7 @@ const BOARD_SCENE := preload("res://scenes/board/board.tscn")
 @export var piece_set: PieceSet
 @export var setup_one: PlayerSetup
 @export var setup_two: PlayerSetup
+@export var rules: ProgressionRules
 
 var boards: Array[Board] = []
 
@@ -48,6 +49,7 @@ func restart_match() -> void:
 func _make_board(setup: PlayerSetup, scheme: int, slot: Marker2D, piece_seed: int) -> Board:
 	var board := BOARD_SCENE.instantiate() as Board
 	board.controller = _make_controller(setup, scheme)
+	board.stats = ScoreKeeper.new(rules if rules != null else ProgressionRules.new())
 	board.pieces = piece_set.list
 	board.piece_rng = RandomNumberGenerator.new()
 	board.piece_rng.seed = piece_seed

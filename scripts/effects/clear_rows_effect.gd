@@ -2,7 +2,7 @@
 class_name ClearRowsEffect
 extends BoardEffect
 
-@export_range(1, 4) var rows := 1
+@export_range(1, 4) var rows := 2
 
 
 func _init() -> void:

@@ -3,13 +3,19 @@
 [ext_resource type="Script" uid="uid://dkquq271skqo" path="res://scenes/game.gd" id="1_kvpfn"]
 [ext_resource type="Script" uid="uid://b24dff5lia8vc" path="res://scripts/board/player_setup.gd" id="2_0tnpc"]
 [ext_resource type="Resource" uid="uid://xa1q2l3fotwr" path="res://assets/resources/veggies.tres" id="2_vtaks"]
+[ext_resource type="Script" uid="uid://b73l5qpafgvkc" path="res://scripts/board/progression_rules.gd" id="4_ca42v"]
+[ext_resource type="Resource" uid="uid://c2bfsftugqu1a" path="res://assets/resources/effects/force_swap.tres" id="7_ir15t"]
+[ext_resource type="Resource" uid="uid://bd7a3ml2qblxh" path="res://assets/resources/effects/garbage.tres" id="8_ca42v"]
+[ext_resource type="Resource" uid="uid://bgeltx7fwjvrk" path="res://assets/resources/effects/slowfall.tres" id="9_rysoc"]
+[ext_resource type="Resource" uid="uid://du5gis1b387q5" path="res://assets/resources/effects/fastfall.tres" id="10_ssvqc"]
+[ext_resource type="Resource" uid="uid://xrw1lynnjcus" path="res://assets/resources/effects/spin.tres" id="11_264po"]
+[ext_resource type="Resource" uid="uid://c1n10ugepelex" path="res://assets/resources/effects/return_piece.tres" id="12_1kice"]
 [ext_resource type="Script" uid="uid://d25t1yg4igmw3" path="res://scripts/board/versus.gd" id="12_ssvqc"]
+[ext_resource type="Resource" uid="uid://0wrrnue4scv0" path="res://assets/resources/effects/clear_rows.tres" id="13_5newe"]
 [ext_resource type="Script" uid="uid://d0mrkoymkov2r" path="res://scripts/effects/effect_pool.gd" id="13_264po"]
 [ext_resource type="Script" uid="uid://o1pqv4o3xvsk" path="res://scripts/effects/board_effect.gd" id="14_1kice"]
-[ext_resource type="Script" uid="uid://utaarkglyxw1" path="res://scripts/effects/slowfall_effect.gd" id="15_5newe"]
-[ext_resource type="Script" uid="uid://da2nexpgkbfvs" path="res://scripts/effects/garbage_effect.gd" id="16_37s47"]
-[ext_resource type="Script" uid="uid://bqii664apo74w" path="res://scripts/effects/blindness_effect.gd" id="17_bt5mj"]
-[ext_resource type="Script" uid="uid://c4g7dnruyjsoq" path="res://scripts/effects/clear_rows_effect.gd" id="18_e1j6l"]
+[ext_resource type="Resource" uid="uid://crwm64qyib2j0" path="res://assets/resources/effects/freeze.tres" id="14_37s47"]
+[ext_resource type="Resource" uid="uid://dijvoyr31jtsh" path="res://assets/resources/effects/blindness.tres" id="15_bt5mj"]
 
 [sub_resource type="Resource" id="Resource_pl11u"]
 script = ExtResource("2_0tnpc")
@@ -21,50 +27,41 @@ script = ExtResource("2_0tnpc")
 kind = 1
 difficulty = 100
 
-[sub_resource type="Resource" id="Resource_gsh6p"]
-script = ExtResource("15_5newe")
+[sub_resource type="Resource" id="Resource_fvmgr"]
+script = ExtResource("4_ca42v")
+metadata/_custom_type_script = "uid://b73l5qpafgvkc"
 
-[sub_resource type="Resource" id="Resource_g200u"]
-script = ExtResource("16_37s47")
-
-[sub_resource type="Resource" id="Resource_2cora"]
+[sub_resource type="Resource" id="Resource_8v0qx"]
 script = ExtResource("13_264po")
-effects = Array[ExtResource("14_1kice")]([SubResource("Resource_gsh6p"), SubResource("Resource_g200u")])
+effects = Array[ExtResource("14_1kice")]([ExtResource("7_ir15t"), ExtResource("8_ca42v"), ExtResource("9_rysoc"), ExtResource("10_ssvqc")])
+metadata/_custom_type_script = "uid://d0mrkoymkov2r"
 
-[sub_resource type="Resource" id="Resource_7a06g"]
-script = ExtResource("17_bt5mj")
-
-[sub_resource type="Resource" id="Resource_cnpii"]
-script = ExtResource("15_5newe")
-
-[sub_resource type="Resource" id="Resource_sv5kq"]
-script = ExtResource("16_37s47")
-
-[sub_resource type="Resource" id="Resource_0oiyc"]
+[sub_resource type="Resource" id="Resource_wgmqf"]
 script = ExtResource("13_264po")
-effects = Array[ExtResource("14_1kice")]([SubResource("Resource_7a06g"), SubResource("Resource_cnpii"), SubResource("Resource_sv5kq")])
+effects = Array[ExtResource("14_1kice")]([ExtResource("10_ssvqc"), ExtResource("9_rysoc"), ExtResource("11_264po"), ExtResource("12_1kice")])
+metadata/_custom_type_script = "uid://d0mrkoymkov2r"
 
-[sub_resource type="Resource" id="Resource_ow3r5"]
-script = ExtResource("18_e1j6l")
-
-[sub_resource type="Resource" id="Resource_aqeml"]
-script = ExtResource("17_bt5mj")
-
-[sub_resource type="Resource" id="Resource_shfla"]
-script = ExtResource("15_5newe")
-
-[sub_resource type="Resource" id="Resource_coj4f"]
-script = ExtResource("16_37s47")
-
-[sub_resource type="Resource" id="Resource_tfydn"]
+[sub_resource type="Resource" id="Resource_e1j6l"]
 script = ExtResource("13_264po")
-effects = Array[ExtResource("14_1kice")]([SubResource("Resource_ow3r5"), SubResource("Resource_aqeml"), SubResource("Resource_shfla"), SubResource("Resource_coj4f")])
+effects = Array[ExtResource("14_1kice")]([ExtResource("13_5newe"), ExtResource("14_37s47"), ExtResource("15_bt5mj"), ExtResource("12_1kice")])
+metadata/_custom_type_script = "uid://d0mrkoymkov2r"
+
+[sub_resource type="Resource" id="Resource_axn2b"]
+script = ExtResource("13_264po")
+effects = Array[ExtResource("14_1kice")]([ExtResource("13_5newe"), ExtResource("9_rysoc"), ExtResource("14_37s47"), ExtResource("15_bt5mj")])
+metadata/_custom_type_script = "uid://d0mrkoymkov2r"
 
 [node name="Game" type="Node" unique_id=205280607]
 script = ExtResource("1_kvpfn")
 piece_set = ExtResource("2_vtaks")
 setup_one = SubResource("Resource_pl11u")
 setup_two = SubResource("Resource_bhx41")
+rules = SubResource("Resource_fvmgr")
+
+[node name="Versus" type="Node" parent="." unique_id=272915033]
+script = ExtResource("12_ssvqc")
+pools_by_lines = Array[ExtResource("13_264po")]([SubResource("Resource_8v0qx"), SubResource("Resource_wgmqf"), SubResource("Resource_e1j6l"), SubResource("Resource_axn2b")])
+metadata/_custom_type_script = "uid://d25t1yg4igmw3"
 
 [node name="BoardOne" type="Marker2D" parent="." unique_id=1262909597]
 gizmo_extents = 48.0
@@ -72,8 +69,3 @@ gizmo_extents = 48.0
 [node name="BoardTwo" type="Marker2D" parent="." unique_id=1252635933]
 position = Vector2(448, 0)
 gizmo_extents = 48.0
-
-[node name="Versus" type="Node" parent="." unique_id=272915033]
-script = ExtResource("12_ssvqc")
-pools_by_lines = Array[ExtResource("13_264po")]([null, SubResource("Resource_2cora"), SubResource("Resource_0oiyc"), SubResource("Resource_tfydn")])
-metadata/_custom_type_script = "uid://d25t1yg4igmw3"
