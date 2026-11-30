@@ -18,14 +18,15 @@ const MIN_FALL_INTERVAL := 0.01
 const AUTOREPEAT_DELAY := 0.15
 const AUTOREPEAT_INTERVAL := 0.05
 
-@export var base_fall_interval := 0.8 ## Time in seconds
 @export var pieces: Array[Piece]
+@export var rules: ProgressionRules
 
 var piece_rng: RandomNumberGenerator ## Set by the game: null just falls back to the global
 var controller: Controller
 
 var grid := Grid.new()
 var effects: EffectRunner
+var stats: ScoreKeeper
 
 var _active_piece: ActivePiece # If this is null, then it's gameover!
 var _next_piece: Piece
@@ -51,6 +52,8 @@ func _ready() -> void:
 
 	grid.changed.connect(_render_locked)
 	grid.line_cleared.connect(_line_cleared)
+
+	stats = ScoreKeeper.new(rules if rules != null else ProgressionRules.new())
 
 	_next_piece = _pick_random()
 	_place(take_next())
@@ -193,7 +196,10 @@ func _step_gravity(delta: float) -> void:
 
 	# Keep left-over time
 	_fall_timer = minf(_fall_timer - interval, interval)
-	if not _active_piece.try_move(grid, Vector2i.DOWN):
+	if _active_piece.try_move(grid, Vector2i.DOWN):
+		if controller.is_drop_held():
+			stats.add_soft_drop() # Start scoring soft drop
+	else:
 		_lock_piece()
 
 
@@ -217,6 +223,7 @@ func _step(delta: float, dir: int) -> int:
 # The fall interval is the accumulated effects, or the hard-drop
 # when drop is held. Also, fall interval is always 100ms
 func _fall_interval() -> float:
+	var base_fall_interval := stats.rules.get_fall_interval(stats.level)
 	var interval := effects.apply_fall_interval(base_fall_interval)
 	if controller.is_drop_held():
 		var soft := maxf(interval / SOFTDROP_MULTIPLIER, SOFTDROP_MIN_INTERVAL)
@@ -238,6 +245,7 @@ func _lock_piece() -> void:
 	var alive := _active_piece.lock_into(grid)
 	piece_locked.emit()
 	var cleared := grid.clear_lines()
+	stats.on_lock(cleared)
 	if cleared > 0:
 		lines_cleared.emit(cleared)
 	if alive:
