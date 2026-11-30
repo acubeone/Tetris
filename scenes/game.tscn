@@ -13,12 +13,13 @@
 
 [sub_resource type="Resource" id="Resource_pl11u"]
 script = ExtResource("2_0tnpc")
-difficulty = 25
+kind = 1
+difficulty = 100
 
 [sub_resource type="Resource" id="Resource_bhx41"]
 script = ExtResource("2_0tnpc")
 kind = 1
-difficulty = 25
+difficulty = 100
 
 [sub_resource type="Resource" id="Resource_gsh6p"]
 script = ExtResource("15_5newe")

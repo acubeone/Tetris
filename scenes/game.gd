@@ -69,4 +69,5 @@ func _on_gameover(loser: Board) -> void:
 	_ended = true
 	var winner := boards[0] if loser == boards[1] else boards[1]
 	winner.process_mode = Node.PROCESS_MODE_DISABLED # Freeze it
+	print("Board %d won!" % [1 if loser == boards[1] else 2])
 	match_over.emit(winner)

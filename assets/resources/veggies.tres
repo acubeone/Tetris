@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="PieceSet" format=3 uid="uid://xa1q2l3fotwr"]
 
-[ext_resource type="Script" uid="uid://bichd7y6wa3i4" path="res://scripts/board/piece.gd" id="1_7hi8m"]
-[ext_resource type="Script" uid="uid://c8buvaaa5pd4h" path="res://scripts/board/piece_set.gd" id="2_16nxw"]
+[ext_resource type="Script" uid="uid://bichd7y6wa3i4" path="res://scripts/piece/piece.gd" id="1_7hi8m"]
+[ext_resource type="Script" uid="uid://c8buvaaa5pd4h" path="res://scripts/piece/piece_set.gd" id="2_16nxw"]
 [ext_resource type="Resource" uid="uid://diuyw2pehiugf" path="res://assets/pieces/banana.tres" id="2_lj86u"]
 [ext_resource type="Resource" uid="uid://dni0ujwlchn34" path="res://assets/pieces/carrot.tres" id="3_raipl"]
 [ext_resource type="Resource" uid="uid://clid8lcanvj2y" path="res://assets/pieces/cherry.tres" id="4_1f6k4"]

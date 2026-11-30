@@ -11,8 +11,8 @@ signal reserved_changed(piece: Piece)
 signal effect_started(effect: BoardEffect)
 signal effect_ended(effect: BoardEffect)
 
-const HARD_DROP_MULTIPLIER := 6.0
-const HARD_DROP_MIN_INTERVAL := 0.06
+const SOFTDROP_MULTIPLIER := 6.0
+const SOFTDROP_MIN_INTERVAL := 0.06
 const MIN_FALL_INTERVAL := 0.01
 
 const AUTOREPEAT_DELAY := 0.15
@@ -219,7 +219,7 @@ func _step(delta: float, dir: int) -> int:
 func _fall_interval() -> float:
 	var interval := effects.apply_fall_interval(base_fall_interval)
 	if controller.is_drop_held():
-		var soft := maxf(interval / HARD_DROP_MULTIPLIER, HARD_DROP_MIN_INTERVAL)
+		var soft := maxf(interval / SOFTDROP_MULTIPLIER, SOFTDROP_MIN_INTERVAL)
 		interval = minf(interval, soft)
 	return maxf(interval, MIN_FALL_INTERVAL)
 
