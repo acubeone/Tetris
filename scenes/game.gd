@@ -1,52 +1,72 @@
 extends Node
 
-enum ControllerType {
-	User,
-	Cpu,
-}
-
-enum Difficulty {
-	Easy = 25,
-	Medium = 50,
-	Hard = 75,
-	Impossible = 100,
-}
+signal match_over(winner: Board)
 
 const BOARD_SCENE := preload("res://scenes/board/board.tscn")
 
-@export var pieces: Array[Piece]
+@export var piece_set: PieceSet
+@export var setup_one: PlayerSetup
+@export var setup_two: PlayerSetup
 
-@export var player_one := ControllerType.User
-@export var player_two := ControllerType.User
-@export var cpu_difficulty := Difficulty.Medium
+var boards: Array[Board] = []
 
-var board_one: Board
-var board_two: Board
+var _ended := false
 
-@onready var board_one_pos: Marker2D = $BoardOne
-@onready var board_two_pos: Marker2D = $BoardTwo
+@onready var _versus: Versus = $Versus
+@onready var _slot_one: Marker2D = $BoardOne
+@onready var _slot_two: Marker2D = $BoardTwo
 
 
 func _ready() -> void:
-	var controller_one: Controller = _make_controller(player_one, PlayerController.PLAYER_ONE)
-	var controller_two: Controller = _make_controller(player_two, PlayerController.PLAYER_TWO)
+	for piece in piece_set.list:
+		piece.setup()
 
-	board_one = _make_board(controller_one, board_one_pos.position)
-	board_two = _make_board(controller_two, board_two_pos.position)
+	if setup_one == null:
+		setup_one = PlayerSetup.new()
+	if setup_two == null:
+		setup_two = PlayerSetup.new()
+	restart_match()
 
 
-func _make_board(controller: Controller, pos: Vector2) -> Board:
+## Restart and refreshes boards
+func restart_match() -> void:
+	for board in boards:
+		board.queue_free()
+	boards.clear()
+	_versus.clear()
+	_ended = false
+
+	var piece_seed := randi() # Same seed for both players, so both get the same sequence
+	boards.append(_make_board(setup_one, PlayerController.PLAYER_ONE, _slot_one, piece_seed))
+	boards.append(_make_board(setup_two, PlayerController.PLAYER_TWO, _slot_two, piece_seed))
+
+	for board in boards:
+		_versus.register(board)
+		board.gameover.connect(_on_gameover.bind(board))
+
+
+func _make_board(setup: PlayerSetup, scheme: int, slot: Marker2D, piece_seed: int) -> Board:
 	var board := BOARD_SCENE.instantiate() as Board
-	board.controller = controller
-	board.pieces = pieces
-	board.position = pos
-	add_child(board)
+	board.controller = _make_controller(setup, scheme)
+	board.pieces = piece_set.list
+	board.piece_rng = RandomNumberGenerator.new()
+	board.piece_rng.seed = piece_seed
+	slot.add_child(board) # Follow the marker if it moves in editor
 	return board
 
 
-func _make_controller(type: ControllerType, kind: int = PlayerController.PLAYER_ONE) -> Controller:
-	match type:
-		ControllerType.User:
-			return PlayerController.new(kind)
+func _make_controller(setup: PlayerSetup, scheme: int) -> Controller:
+	match setup.kind:
+		PlayerSetup.Kind.CPU:
+			return CpuController.new(CpuPlanner.new(), setup.skill())
 		_:
-			return CpuController.new(CpuPlanner.new(), cpu_difficulty / 100.0)
+			return PlayerController.new(scheme)
+
+
+func _on_gameover(loser: Board) -> void:
+	if _ended:
+		return
+	_ended = true
+	var winner := boards[0] if loser == boards[1] else boards[1]
+	winner.process_mode = Node.PROCESS_MODE_DISABLED # Freeze it
+	match_over.emit(winner)

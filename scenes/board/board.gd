@@ -11,16 +11,17 @@ signal reserved_changed(piece: Piece)
 signal effect_started(effect: BoardEffect)
 signal effect_ended(effect: BoardEffect)
 
-const SOFT_DROP_MULTIPLIER := 6.0
-const SOFT_DROP_MIN_INTERVAL := 0.06
+const HARD_DROP_MULTIPLIER := 6.0
+const HARD_DROP_MIN_INTERVAL := 0.06
 const MIN_FALL_INTERVAL := 0.01
 
 const AUTOREPEAT_DELAY := 0.15
 const AUTOREPEAT_INTERVAL := 0.05
 
-@export var pieces: Array[Piece]
 @export var base_fall_interval := 0.8 ## Time in seconds
+@export var pieces: Array[Piece]
 
+var piece_rng: RandomNumberGenerator ## Set by the game: null just falls back to the global
 var controller: Controller
 
 var grid := Grid.new()
@@ -46,9 +47,6 @@ func _init() -> void:
 func _ready() -> void:
 	assert(controller != null, "Controller is not set in board!")
 	assert(not pieces.is_empty(), "Pieces pool is empty!")
-
-	for piece in pieces:
-		piece.setup()
 
 	grid.changed.connect(_render_locked)
 	grid.line_cleared.connect(_line_cleared)
@@ -124,22 +122,19 @@ func remove_bottom_rows(count: int) -> void:
 		grid.remove_row(grid.get_height() - 1)
 
 
-func add_garbage(rows: int, block: int) -> void:
+func push_garbage(rows: Array[PackedInt32Array]) -> void:
 	if not is_playing():
 		return # We can't
 
-	var hole := GameRng.events.randi_range(0, grid.get_width() - 1)
-	for _x in rows:
-		if not grid.add_garbage_row(hole, block):
-			_end_game()
-			return # Grid overflowed, so gameover
+	for row in rows:
+		if not grid.push_row(row):
+			_end_game() # Overflow happened, gameover
+			return
 
-	# The stack grew under the falling piece, lift it out for a breathing space
-	for _y in grid.get_height() + 8:
+	for i in grid.get_height() + 8:
 		if grid.can_place(_active_piece.cells, _active_piece.pos):
 			return
 		_active_piece.pos.y -= 1
-
 	_end_game()
 
 
@@ -205,12 +200,12 @@ func _step(delta: float, dir: int) -> int:
 	return 0
 
 
-# The fall interval is the accumulated effects, or the soft-drop
+# The fall interval is the accumulated effects, or the hard-drop
 # when drop is held. Also, fall interval is always 100ms
 func _fall_interval() -> float:
 	var interval := effects.apply_fall_interval(base_fall_interval)
 	if controller.is_drop_held():
-		var soft := maxf(interval / SOFT_DROP_MULTIPLIER, SOFT_DROP_MIN_INTERVAL)
+		var soft := maxf(interval / HARD_DROP_MULTIPLIER, HARD_DROP_MIN_INTERVAL)
 		interval = minf(interval, soft)
 	return maxf(interval, MIN_FALL_INTERVAL)
 
@@ -248,7 +243,8 @@ func _pick_random() -> Piece:
 	for piece in pieces:
 		weights.append(piece.weight)
 
-	var index := GameRng.pieces.rand_weighted(weights)
+	var rng := piece_rng if piece_rng != null else GameRng.pieces
+	var index := rng.rand_weighted(weights)
 	return pieces[index]
 
 

@@ -11,7 +11,7 @@ const _MAX_PRESSES := 5 ## How much presses are permited by plan
 const _MAX_REPICKS := 2 ## How many repicks before giving up
 const _MAX_PLANNER_NOISE := 0.0
 
-const _SOFT_DROP_CHANCE := 0.4
+const _HARD_DROP_CHANCE := 0.4
 const _FUMBLE_CHANCE := 0.25
 
 var _planner: CpuPlanner = null
@@ -23,7 +23,7 @@ var _plans: Array[Dictionary] = []
 var _current := -1
 var _planned_piece: ActivePiece = null
 var _giveup := false # If true, drop the piece
-var _use_softdrop := false
+var _use_harddrop := false
 var _rotation_locked := false # If true, stop trying to rotate
 var _banned: Array[Dictionary] = []
 var _last_x := -1
@@ -100,7 +100,7 @@ func poll(delta: float, board: Board) -> void:
 	if dir == 0:
 		_stuck_timer = 0
 		_direction = 0
-		_drop_held = _use_softdrop
+		_drop_held = _use_harddrop
 		return # Aligned, just drop down
 
 	_direction = _get_direction(dir, board)
@@ -127,7 +127,7 @@ func _begin_plans(board: Board, active: ActivePiece) -> void:
 	_planned_piece = active
 	_giveup = false
 	_rotation_locked = false
-	_use_softdrop = GameRng.events.randf() < lerpf(_SOFT_DROP_CHANCE, 1.0, _difficulty)
+	_use_harddrop = GameRng.events.randf() < lerpf(_HARD_DROP_CHANCE, 1.0, _difficulty)
 	_repicks = 0
 	_banned.clear()
 	_last_x = active.pos.x
