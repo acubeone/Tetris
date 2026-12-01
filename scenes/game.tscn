@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b24dff5lia8vc" path="res://scripts/board/player_setup.gd" id="2_0tnpc"]
 [ext_resource type="Resource" uid="uid://xa1q2l3fotwr" path="res://assets/resources/veggies.tres" id="2_vtaks"]
 [ext_resource type="Script" uid="uid://b73l5qpafgvkc" path="res://scripts/board/progression_rules.gd" id="4_ca42v"]
+[ext_resource type="PackedScene" uid="uid://b2y856qjueva5" path="res://scenes/hud.tscn" id="5_rysoc"]
 [ext_resource type="Resource" uid="uid://c2bfsftugqu1a" path="res://assets/resources/effects/force_swap.tres" id="7_ir15t"]
 [ext_resource type="Resource" uid="uid://bd7a3ml2qblxh" path="res://assets/resources/effects/garbage.tres" id="8_ca42v"]
 [ext_resource type="Resource" uid="uid://bgeltx7fwjvrk" path="res://assets/resources/effects/slowfall.tres" id="9_rysoc"]
@@ -58,14 +59,17 @@ setup_one = SubResource("Resource_pl11u")
 setup_two = SubResource("Resource_bhx41")
 rules = SubResource("Resource_fvmgr")
 
+[node name="UI" parent="." unique_id=1317327077 instance=ExtResource("5_rysoc")]
+
 [node name="Versus" type="Node" parent="." unique_id=272915033]
 script = ExtResource("12_ssvqc")
 pools_by_lines = Array[ExtResource("13_264po")]([SubResource("Resource_8v0qx"), SubResource("Resource_wgmqf"), SubResource("Resource_e1j6l"), SubResource("Resource_axn2b")])
 metadata/_custom_type_script = "uid://d25t1yg4igmw3"
 
 [node name="BoardOne" type="Marker2D" parent="." unique_id=1262909597]
+position = Vector2(69, 97)
 gizmo_extents = 48.0
 
 [node name="BoardTwo" type="Marker2D" parent="." unique_id=1252635933]
-position = Vector2(448, 0)
+position = Vector2(388, 99)
 gizmo_extents = 48.0
