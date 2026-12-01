@@ -59,17 +59,17 @@ setup_one = SubResource("Resource_pl11u")
 setup_two = SubResource("Resource_bhx41")
 rules = SubResource("Resource_fvmgr")
 
-[node name="UI" parent="." unique_id=1317327077 instance=ExtResource("5_rysoc")]
-
 [node name="Versus" type="Node" parent="." unique_id=272915033]
 script = ExtResource("12_ssvqc")
 pools_by_lines = Array[ExtResource("13_264po")]([SubResource("Resource_8v0qx"), SubResource("Resource_wgmqf"), SubResource("Resource_e1j6l"), SubResource("Resource_axn2b")])
 metadata/_custom_type_script = "uid://d25t1yg4igmw3"
 
+[node name="UI" parent="." unique_id=1317327077 instance=ExtResource("5_rysoc")]
+
 [node name="BoardOne" type="Marker2D" parent="." unique_id=1262909597]
-position = Vector2(69, 97)
+position = Vector2(80, 104)
 gizmo_extents = 48.0
 
 [node name="BoardTwo" type="Marker2D" parent="." unique_id=1252635933]
-position = Vector2(388, 99)
+position = Vector2(398, 104)
 gizmo_extents = 48.0

@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://ouf1bnccegrj"]
 
-[ext_resource type="Script" uid="uid://cq5me8b5rs0gk" path="res://scenes/tools/piece_painter.gd" id="1_2jswv"]
+[ext_resource type="Script" uid="uid://cq5me8b5rs0gk" path="res://tools/piece_painter.gd" id="1_2jswv"]
 [ext_resource type="TileSet" uid="uid://cw55dvkw2bu20" path="res://assets/tetris_patterns.tres" id="1_c5q10"]
-[ext_resource type="Resource" uid="uid://cgylnm0p2cv00" path="res://assets/pieces/eggplant.tres" id="3_qaf8p"]
+[ext_resource type="Resource" uid="uid://bhgb2mthi127r" path="res://assets/pieces/tomato.tres" id="3_b61qi"]
 
 [node name="PiecePainter" type="TileMapLayer" unique_id=1006648583]
-tile_map_data = PackedByteArray(0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 4, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 6, 0, 0, 0, 1, 0, 2, 0, 1, 0, 1, 0, 6, 0, 0, 0)
+tile_map_data = PackedByteArray(0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 7, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 9, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 9, 0, 0, 0)
 tile_set = ExtResource("1_c5q10")
 script = ExtResource("1_2jswv")
-piece_name = "eggplant"
-pivot = Vector2i(0, 2)
+piece_name = "tomato"
+pivot = Vector2i(1, 1)
 save_dir = "res://assets/pieces"
-piece_to_edit = ExtResource("3_qaf8p")
+piece_to_edit = ExtResource("3_b61qi")
 
 [node name="PivotMarker" type="Marker2D" parent="." unique_id=1494675919]
-position = Vector2(8, 24)
+position = Vector2(16, 16)
 gizmo_extents = 6.0

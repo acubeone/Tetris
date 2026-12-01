@@ -23,7 +23,7 @@ const AUTOREPEAT_INTERVAL := 0.05
 var piece_rng: RandomNumberGenerator ## Set by the game: null just falls back to the global
 var controller: Controller
 
-var grid := Grid.new()
+var grid := Grid.new(10, 20) # HACK: Hardcode size
 var effects: EffectRunner
 var stats: ScoreKeeper
 
