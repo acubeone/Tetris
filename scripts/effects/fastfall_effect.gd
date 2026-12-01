@@ -2,7 +2,7 @@
 class_name FastFallEffect
 extends BoardEffect
 
-@export var speed_multiplier := 2.0
+@export var speed_multiplier := 1.2
 
 
 func _init() -> void:
