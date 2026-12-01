@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://b24dff5lia8vc" path="res://scripts/board/player_setup.gd" id="2_0tnpc"]
 [ext_resource type="Resource" uid="uid://xa1q2l3fotwr" path="res://assets/resources/veggies.tres" id="2_vtaks"]
 [ext_resource type="Script" uid="uid://b73l5qpafgvkc" path="res://scripts/board/progression_rules.gd" id="4_ca42v"]
+[ext_resource type="PackedScene" uid="uid://b2y856qjueva5" path="res://scenes/hud.tscn" id="5_rysoc"]
 [ext_resource type="Resource" uid="uid://c2bfsftugqu1a" path="res://assets/resources/effects/force_swap.tres" id="7_ir15t"]
 [ext_resource type="Resource" uid="uid://bd7a3ml2qblxh" path="res://assets/resources/effects/garbage.tres" id="8_ca42v"]
 [ext_resource type="Resource" uid="uid://bgeltx7fwjvrk" path="res://assets/resources/effects/slowfall.tres" id="9_rysoc"]
-[ext_resource type="Resource" uid="uid://du5gis1b387q5" path="res://assets/resources/effects/fastfall.tres" id="10_ssvqc"]
 [ext_resource type="Resource" uid="uid://xrw1lynnjcus" path="res://assets/resources/effects/spin.tres" id="11_264po"]
 [ext_resource type="Resource" uid="uid://c1n10ugepelex" path="res://assets/resources/effects/return_piece.tres" id="12_1kice"]
 [ext_resource type="Script" uid="uid://d25t1yg4igmw3" path="res://scripts/board/versus.gd" id="12_ssvqc"]
@@ -33,12 +33,12 @@ metadata/_custom_type_script = "uid://b73l5qpafgvkc"
 
 [sub_resource type="Resource" id="Resource_8v0qx"]
 script = ExtResource("13_264po")
-effects = Array[ExtResource("14_1kice")]([ExtResource("7_ir15t"), ExtResource("8_ca42v"), ExtResource("9_rysoc"), ExtResource("10_ssvqc")])
+effects = Array[ExtResource("14_1kice")]([ExtResource("7_ir15t"), ExtResource("8_ca42v"), ExtResource("9_rysoc"), ExtResource("15_bt5mj")])
 metadata/_custom_type_script = "uid://d0mrkoymkov2r"
 
 [sub_resource type="Resource" id="Resource_wgmqf"]
 script = ExtResource("13_264po")
-effects = Array[ExtResource("14_1kice")]([ExtResource("10_ssvqc"), ExtResource("9_rysoc"), ExtResource("11_264po"), ExtResource("12_1kice")])
+effects = Array[ExtResource("14_1kice")]([ExtResource("9_rysoc"), ExtResource("11_264po"), ExtResource("12_1kice"), ExtResource("7_ir15t")])
 metadata/_custom_type_script = "uid://d0mrkoymkov2r"
 
 [sub_resource type="Resource" id="Resource_e1j6l"]
@@ -63,9 +63,12 @@ script = ExtResource("12_ssvqc")
 pools_by_lines = Array[ExtResource("13_264po")]([SubResource("Resource_8v0qx"), SubResource("Resource_wgmqf"), SubResource("Resource_e1j6l"), SubResource("Resource_axn2b")])
 metadata/_custom_type_script = "uid://d25t1yg4igmw3"
 
+[node name="UI" parent="." unique_id=1317327077 instance=ExtResource("5_rysoc")]
+
 [node name="BoardOne" type="Marker2D" parent="." unique_id=1262909597]
+position = Vector2(80, 104)
 gizmo_extents = 48.0
 
 [node name="BoardTwo" type="Marker2D" parent="." unique_id=1252635933]
-position = Vector2(448, 0)
+position = Vector2(398, 104)
 gizmo_extents = 48.0

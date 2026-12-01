@@ -1,0 +1,335 @@
+[gd_scene format=3 uid="uid://b2y856qjueva5"]
+
+[ext_resource type="Script" uid="uid://dpbh1f7avrm22" path="res://scripts/hud.gd" id="1_0m4u7"]
+[ext_resource type="Texture2D" uid="uid://l7hdup2ngefv" path="res://assets/background/cenario_jogo.png" id="1_cgfq5"]
+[ext_resource type="Texture2D" uid="uid://cr38se7sqhjqy" path="res://scenes/board/hud_mockup.png" id="2_7dvkv"]
+[ext_resource type="Texture2D" uid="uid://1e1cj5hykqrx" path="res://assets/background/background1.png" id="3_vdcm2"]
+[ext_resource type="Texture2D" uid="uid://gynec3ti3qvb" path="res://assets/background/margem.png" id="4_6rmj2"]
+[ext_resource type="Texture2D" uid="uid://jwxxohduvgtj" path="res://assets/ui/Hold.png" id="5_vsj0x"]
+[ext_resource type="Texture2D" uid="uid://b34jn2xpydp2s" path="res://assets/ui/Next.png" id="6_qsv74"]
+[ext_resource type="Texture2D" uid="uid://cj3ioc37056bq" path="res://assets/background/panela.png" id="7_h1mc3"]
+[ext_resource type="FontFile" uid="uid://b1v0bdcpqd3yh" path="res://assets/fonts/Kubasta.otf" id="8_mphia"]
+[ext_resource type="Texture2D" uid="uid://dft6147li5ces" path="res://assets/background/background 2.png" id="9_f7tlh"]
+[ext_resource type="Texture2D" uid="uid://bmihy10tv0lom" path="res://assets/Caixas de pontuação/score (remake tetris)_20261127133948.png" id="10_0m4u7"]
+
+[node name="UI" type="Control" unique_id=1317327077 node_paths=PackedStringArray("score_p1", "score_p2", "timer_label", "gameover_panel", "winner_label", "next_p1", "hold_p1", "next_p2", "hold_p2")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0m4u7")
+score_p1 = NodePath("lado_esquerdo/ScoreP1")
+score_p2 = NodePath("lado_direito/ScoreP2")
+timer_label = NodePath("meio/TimerLabel")
+gameover_panel = NodePath("GameOverPanel")
+winner_label = NodePath("GameOverPanel/VBoxContainer/WinnerLabel")
+next_p1 = NodePath("lado_esquerdo/Next/NextPreviewP1")
+hold_p1 = NodePath("lado_esquerdo/Hold/HoldPreviewP1")
+next_p2 = NodePath("lado_direito/Next2/NextPreviewP2")
+hold_p2 = NodePath("lado_direito/Hold2/HoldPreviewP2")
+
+[node name="CenarioFundo" type="TextureRect" parent="." unique_id=561428503]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_cgfq5")
+expand_mode = 1
+
+[node name="Hud" type="TextureRect" parent="." unique_id=1418875516]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_7dvkv")
+
+[node name="lado_esquerdo" type="Control" parent="." unique_id=639597885]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 385.0
+grow_vertical = 2
+
+[node name="Background1" type="TextureRect" parent="lado_esquerdo" unique_id=122431045]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = 189.0
+offset_right = 226.0
+offset_bottom = 3.0
+grow_vertical = 2
+texture = ExtResource("3_vdcm2")
+expand_mode = 1
+
+[node name="Margem" type="TextureRect" parent="lado_esquerdo" unique_id=508139505]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 56.0
+offset_top = -117.0
+offset_right = -120.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("4_6rmj2")
+expand_mode = 1
+
+[node name="Hold" type="TextureRect" parent="lado_esquerdo" unique_id=372684281]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = 95.0
+offset_right = 92.0
+offset_bottom = -285.0
+grow_vertical = 2
+texture = ExtResource("5_vsj0x")
+expand_mode = 1
+
+[node name="HoldPreviewP1" type="TileMapLayer" parent="lado_esquerdo/Hold" unique_id=446889902]
+position = Vector2(80, 26)
+
+[node name="Next" type="TextureRect" parent="lado_esquerdo" unique_id=90213358]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -27.0
+offset_top = -1.0
+offset_right = 115.0
+offset_bottom = -381.0
+grow_vertical = 2
+texture = ExtResource("6_qsv74")
+expand_mode = 1
+flip_h = true
+
+[node name="NextPreviewP1" type="TileMapLayer" parent="lado_esquerdo/Next" unique_id=1722843851]
+position = Vector2(60, 68)
+
+[node name="Panela" type="TextureRect" parent="lado_esquerdo" unique_id=1492512804]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = -435.0
+offset_right = -99.0
+offset_bottom = -39.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("7_h1mc3")
+expand_mode = 1
+flip_h = true
+
+[node name="ScoreP1" type="Label" parent="lado_esquerdo" unique_id=2029495841]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 68.0
+offset_right = 200.0
+offset_bottom = 97.0
+theme_override_colors/font_outline_color = Color(0.0016678164, 0.0018183064, 0.0021488594, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("8_mphia")
+text = "SCORE: 0"
+
+[node name="meio" type="Control" parent="." unique_id=156028337]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_right = 97.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CronometroDeGalinha" type="TextureRect" parent="meio" unique_id=1811506585]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -67.5
+offset_top = 11.0
+offset_right = 70.5
+offset_bottom = -356.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_0m4u7")
+expand_mode = 1
+
+[node name="TimerLabel" type="Label" parent="meio" unique_id=1320433717]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 27.0
+offset_right = 135.0
+offset_bottom = 71.0
+theme_override_colors/font_outline_color = Color(0.0016678164, 0.0018183064, 0.0021488594, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("8_mphia")
+theme_override_font_sizes/font_size = 24
+text = "00:00"
+
+[node name="lado_direito" type="Control" parent="." unique_id=1724156799]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -353.0
+offset_top = 31.0
+offset_right = 30.0
+offset_bottom = 31.0
+grow_horizontal = 0
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Background2" type="TextureRect" parent="lado_direito" unique_id=161483122]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -272.0
+offset_top = 159.0
+offset_right = 130.0
+offset_bottom = -26.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("9_f7tlh")
+expand_mode = 1
+
+[node name="Margem2" type="TextureRect" parent="lado_direito" unique_id=39321470]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 88.0
+offset_top = -148.0
+offset_right = -85.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("4_6rmj2")
+expand_mode = 1
+
+[node name="Hold2" type="TextureRect" parent="lado_direito" unique_id=180998516]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = 63.0
+offset_right = -4.0
+offset_bottom = -316.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("5_vsj0x")
+expand_mode = 1
+
+[node name="HoldPreviewP2" type="TileMapLayer" parent="lado_direito/Hold2" unique_id=146932783]
+position = Vector2(79, 27)
+
+[node name="Next2" type="TextureRect" parent="lado_direito" unique_id=1839158387]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -119.0
+offset_top = -32.0
+offset_right = 16.0
+offset_bottom = 67.0
+grow_horizontal = 0
+texture = ExtResource("6_qsv74")
+expand_mode = 1
+flip_h = true
+
+[node name="NextPreviewP2" type="TileMapLayer" parent="lado_direito/Next2" unique_id=1726362053]
+position = Vector2(58, 69)
+
+[node name="Panela2" type="TextureRect" parent="lado_direito" unique_id=909696252]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -314.0
+offset_top = 16.0
+offset_right = -72.0
+offset_bottom = -71.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("7_h1mc3")
+expand_mode = 1
+
+[node name="ScoreP2" type="Label" parent="lado_direito" unique_id=447454221]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 38.0
+offset_right = 231.0
+offset_bottom = 67.0
+theme_override_colors/font_outline_color = Color(0.0016678164, 0.0018183064, 0.0021488594, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("8_mphia")
+text = "SCORE: 0"
+
+[node name="GameOverPanel" type="PanelContainer" parent="." unique_id=1156033069]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverPanel" unique_id=649365239]
+layout_mode = 2
+
+[node name="WinnerLabel" type="Label" parent="GameOverPanel/VBoxContainer" unique_id=483918874]
+layout_mode = 2
+text = "JOGADOR 1 VENCEU!"
+
+[node name="BtnReiniciar" type="Button" parent="GameOverPanel/VBoxContainer" unique_id=989977283]
+layout_mode = 2
+text = "JOGAR DE NOVO"
+
+[node name="BtnMenu" type="Button" parent="GameOverPanel/VBoxContainer" unique_id=1353179121]
+layout_mode = 2
+text = "MENU"
+
+[node name="TextureRect" type="TextureRect" parent="GameOverPanel" unique_id=1909680551]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[connection signal="pressed" from="GameOverPanel/VBoxContainer/BtnReiniciar" to="." method="_on_btn_reiniciar_pressed"]
+[connection signal="pressed" from="GameOverPanel/VBoxContainer/BtnMenu" to="." method="_on_btn_menu_pressed"]
