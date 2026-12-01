@@ -51,7 +51,7 @@ script = ExtResource("13_264po")
 effects = Array[ExtResource("14_1kice")]([ExtResource("13_5newe"), ExtResource("9_rysoc"), ExtResource("14_37s47"), ExtResource("15_bt5mj")])
 metadata/_custom_type_script = "uid://d0mrkoymkov2r"
 
-[node name="Game" type="Node" unique_id=205280607]
+[node name="Game" type="Node" unique_id=1541557011]
 script = ExtResource("1_kvpfn")
 piece_set = ExtResource("2_vtaks")
 setup_one = SubResource("Resource_pl11u")

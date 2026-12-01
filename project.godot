@@ -10,10 +10,11 @@ config_version=5
 
 [application]
 
-config/name="Tetris"
+config/name="Cheftris"
+config/version="1.0"
 run/main_scene="uid://cny42bd30x2u8"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://rh63tovb6364"
 
 [autoload]
 
