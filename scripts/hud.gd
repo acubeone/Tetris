@@ -20,7 +20,7 @@ var _elapsed_time := 0.0
 var _match_ended := false
 var _bound_p1: Board
 var _bound_p2: Board
-var _base_positions: Dictionary = {}
+var _base_positions: Dictionary = { }
 
 
 func _ready() -> void:
@@ -140,4 +140,5 @@ func _on_btn_reiniciar_pressed() -> void:
 
 
 func _on_btn_menu_pressed() -> void:
+	get_parent().queue_free()
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")
