@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ci201qguvbdoe" path="res://assets/background/menu_bg.jpg" id="2_mhnvy"]
 [ext_resource type="FontFile" uid="uid://b1v0bdcpqd3yh" path="res://assets/fonts/Kubasta.otf" id="3_4ytvr"]
 [ext_resource type="Texture2D" uid="uid://bmcnom3ssc0cd" path="res://assets/Botões/botao de play (remake tetris)_20261127133941.png" id="3_mhnvy"]
+[ext_resource type="Texture2D" uid="uid://bqeqarle2ej77" path="res://assets/background/titulo (remake tetris).png" id="5_4ytvr"]
 
 [sub_resource type="Image" id="Image_4ytvr"]
 data = {
@@ -400,6 +401,15 @@ theme_override_constants/outline_size = 3
 theme_override_fonts/font = SubResource("FontFile_mj5lg")
 theme_override_font_sizes/font_size = 13
 text = "SAIR"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1484707597]
+layout_mode = 0
+offset_left = 219.0
+offset_top = -6.0
+offset_right = 591.0
+offset_bottom = 289.0
+texture = ExtResource("5_4ytvr")
+expand_mode = 1
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/BtnVS" to="." method="_on_btn_vs_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/BtnPVE" to="." method="_on_btn_pve_pressed"]
